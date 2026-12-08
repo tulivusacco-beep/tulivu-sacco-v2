@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tulivu SACCO administrator loan management.">
+  <title>Admin Loans — Tulivu SACCO</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="container nav-wrap">
+    <a href="/" class="brand" aria-label="Tulivu SACCO home">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <span>
+        <span class="brand-name">Tulivu<span>SACCO</span></span>
+        <span class="brand-tag">Member Cooperative</span>
+      </span>
+    </a>
+    <nav class="nav" id="primary-nav" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/membership">Membership</a>
+      <a href="/share-ownership">Share Ownership</a>
+      <a href="/savings">Savings</a>
+      <a href="/loans">Loans</a>
+      <a href="/how-it-works">How It Works</a>
+      <a href="/faq">FAQ</a>
+      <a href="/contact">Contact</a>
+      <a href="/login" class="btn btn-ghost">Login</a>
+      <a href="/register" class="btn btn-primary">Become a Member</a>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+      <span aria-hidden="true" style="font-size:24px;line-height:1">☰</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="section" style="padding-top:48px;padding-bottom:64px">
+    <div class="container">
+      <div class="section-head" style="text-align:left;margin:0 0 28px">
+        <span class="eyebrow">Administration</span>
+        <h1 class="section-title mb-0">Loan Management</h1>
+      </div>
+
+      <div class="alert alert-info">
+        Loan applications are reviewed by authorised credit personnel. Approvals never occur automatically; disbursement follows policy.
+      </div>
+
+      <div class="card card-pad mb-24">
+        <h2 class="h3 mb-16">Applications</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Application</th>
+                <th>Member</th>
+                <th class="num">Requested (KSh)</th>
+                <th>Status</th>
+                <th>Submitted</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="applications-body">
+              <tr><td colspan="6" class="small">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <h2 class="h3 mb-16">Active loans</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Loan</th>
+                <th>Application</th>
+                <th class="num">Disbursed (KSh)</th>
+                <th class="num">Outstanding (KSh)</th>
+                <th>Status</th>
+                <th>Disbursed</th>
+              </tr>
+            </thead>
+            <tbody id="loans-body">
+              <tr><td colspan="6" class="small">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">D</span>
+          <strong>Tulivu SACCO</strong>
+        </div>
+        <p class="small">A member-owned digital cooperative providing share ownership and member credit services in Kenya.<br>Email: <a href="mailto:tulivusacco@gmail.com">tulivusacco@gmail.com</a></p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="/about">About us</a>
+        <a href="/membership">Membership</a>
+        <a href="/share-ownership">Share Ownership</a>
+        <a href="/savings">Savings & deposits</a>
+        <a href="/loans">Loan products</a>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <a href="/login">Login</a>
+        <a href="/register">Become a member</a>
+        <a href="/dashboard">Member dashboard</a>
+        <a href="/support">Support</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms & conditions</a>
+        <a href="/complaints">Complaints & disputes</a>
+        <a href="/contact">Contact & support</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <span>© <span id="year">2026</span> Tulivu SACCO. All rights reserved.</span>
+        <span class="small">Member cooperative · Licensed and regulated subject to approvals</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (async function () {
+    async function api(path, opts) {
+      var res = await fetch('/api/v1' + path, Object.assign({ headers: { 'Content-Type': 'application/json' } }, opts || {}));
+      var data = {};
+      try { data = await res.json(); } catch (e) { /* non-json responses */ }
+      return { status: res.status, data: data };
+    }
+    function authHeaders() {
+      var token = localStorage.getItem('accessToken') || localStorage.getItem('token') || '';
+      return token ? { 'Authorization': 'Bearer ' + token } : {};
+    }
+    function badge(status) {
+      var cls = status === 'approved' || status === 'confirmed' || status === 'disbursed' || status === 'paid' || status === 'resolved' ? 'badge-success' : (status === 'rejected' || status === 'failed' || status === 'closed' ? 'badge-danger' : (status === 'under_review' || status === 'in_progress' ? 'badge-warning' : 'badge-info'));
+      return '<span class="badge ' + cls + '">' + status + '</span>';
+    }
+    function fmt(cents) { return 'KSh ' + Number(cents || 0).toLocaleString('en-KE'); }
+    function dateStr(v) { return v ? new Date(v).toISOString().slice(0, 10) : '—'; }
+
+    var applicationsBody = document.getElementById('applications-body');
+    var loansBody = document.getElementById('loans-body');
+
+    async function loadApplications() {
+      var res = await api('/loans/applications');
+      if (res.status !== 200 || !res.data || !Array.isArray(res.data.applications)) {
+        applicationsBody.innerHTML = '<tr><td colspan="6" class="small">Unable to load applications.</td></tr>';
+        return;
+      }
+      if (res.data.applications.length === 0) {
+        applicationsBody.innerHTML = '<tr><td colspan="6" class="small">No loan applications yet.</td></tr>';
+        return;
+      }
+      applicationsBody.innerHTML = res.data.applications.map(function (a) {
+        var actions = '';
+        if (a.status === 'submitted' || a.status === 'under_review') {
+          actions += '<button class="btn btn-primary btn-sm" data-act="approve" data-id="' + a.id + '">Approve</button> ';
+          actions += '<button class="btn btn-outline btn-sm" data-act="reject" data-id="' + a.id + '">Reject</button>';
+        }
+        if (a.status === 'approved') {
+          actions += '<button class="btn btn-primary btn-sm" data-act="disburse" data-id="' + a.id + '">Disburse</button>';
+        }
+        return '<tr>' +
+          '<td>#' + a.id + '</td>' +
+          '<td>Member #' + (a.member_id || '—') + '</td>' +
+          '<td class="num">' + fmt(a.requested_amount_cents) + '</td>' +
+          '<td>' + badge(a.status) + '</td>' +
+          '<td>' + dateStr(a.created_at) + '</td>' +
+          '<td>' + actions + '</td>' +
+          '</tr>';
+      }).join('');
+      applicationsBody.querySelectorAll('[data-act]').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          var id = btn.getAttribute('data-id');
+          var res = btn.getAttribute('data-act') === 'approve'
+            ? await api('/loans/applications/' + id + '/approve', { method: 'POST', body: JSON.stringify({ approvedAmountCents: null, decisionReason: 'Reviewed' }), headers: authHeaders() })
+            : (btn.getAttribute('data-act') === 'reject'
+              ? await api('/loans/applications/' + id + '/reject', { method: 'POST', body: JSON.stringify({ decisionReason: 'Rejected by credit officer' }), headers: authHeaders() })
+              : await api('/loans/applications/' + id + '/disbursed', { method: 'POST', body: JSON.stringify({}), headers: authHeaders() }));
+          var msg = 'Application #' + id + ' action failed (' + res.status + ').';
+          if (res.status >= 200 && res.status < 300) { msg = 'Application #' + id + ' action completed: ' + JSON.stringify(res.data); }
+          var info = document.createElement('div');
+          info.className = 'alert alert-info mt-24';
+          info.textContent = msg;
+          var card = document.querySelector('.card-pad');
+          if (card && card.parentNode) card.parentNode.insertBefore(info, card.nextSibling);
+        });
+      });
+    }
+
+    async function loadLoans() {
+      var res = await api('/loans');
+      if (res.status !== 200 || !res.data || !Array.isArray(res.data.loans)) {
+        loansBody.innerHTML = '<tr><td colspan="6" class="small">Unable to load loans.</td></tr>';
+        return;
+      }
+      if (res.data.loans.length === 0) {
+        loansBody.innerHTML = '<tr><td colspan="6" class="small">No loans disbursed yet.</td></tr>';
+        return;
+      }
+      loansBody.innerHTML = res.data.loans.map(function (l) {
+        return '<tr>' +
+          '<td>#' + l.id + '</td>' +
+          '<td>#' + (l.application_id || '—') + '</td>' +
+          '<td class="num">' + fmt(l.disbursed_amount_cents) + '</td>' +
+          '<td class="num">' + fmt(l.outstanding_balance_cents) + '</td>' +
+          '<td>' + badge(l.status) + '</td>' +
+          '<td>' + dateStr(l.disbursed_at) + '</td>' +
+          '</tr>';
+      }).join('');
+    }
+
+    if (document.getElementById('applications-body')) await loadApplications();
+    if (document.getElementById('loans-body')) await loadLoans();
+  })();
+</script>
+<script src="/js/main.js"></script>
+</body>
+</html>

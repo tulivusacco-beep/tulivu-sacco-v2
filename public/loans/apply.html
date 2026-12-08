@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tulivu SACCO loan application.">
+  <title>Apply for a Loan — Tulivu SACCO</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="container nav-wrap">
+    <a href="/" class="brand" aria-label="Tulivu SACCO home">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <span>
+        <span class="brand-name">Tulivu<span>SACCO</span></span>
+        <span class="brand-tag">Member Cooperative</span>
+      </span>
+    </a>
+    <nav class="nav" id="primary-nav" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/membership">Membership</a>
+      <a href="/share-ownership">Share Ownership</a>
+      <a href="/savings">Savings</a>
+      <a href="/loans">Loans</a>
+      <a href="/how-it-works">How It Works</a>
+      <a href="/faq">FAQ</a>
+      <a href="/contact">Contact</a>
+      <a href="/login" class="btn btn-ghost">Login</a>
+      <a href="/register" class="btn btn-primary">Become a Member</a>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+      <span aria-hidden="true" style="font-size:24px;line-height:1">☰</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="section" style="padding-top:56px;padding-bottom:64px">
+    <div class="container" style="max-width:720px">
+      <div class="form-card">
+        <h1 class="mt-0">Apply for a loan</h1>
+        <p class="muted">Indicative eligibility is assessed against shareholding, affordability and cooperative liquidity. Final approval is made by authorised credit personnel.</p>
+        <form id="loan-apply-form" novalidate>
+          <div class="form-group">
+            <label for="loan-purpose">Purpose</label>
+            <select id="loan-purpose" name="purpose" required>
+              <option value="">Select purpose</option>
+              <option>Business</option>
+              <option>Education</option>
+              <option>Health</option>
+              <option>Home improvement</option>
+              <option>Personal</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="loan-amount">Requested amount (KSh)</label>
+            <input type="number" id="loan-amount" name="amount" min="1000" step="1000" value="10000" required>
+          </div>
+          <div class="form-group">
+            <label for="loan-description">Description</label>
+            <textarea id="loan-description" name="description" placeholder="Brief description of the intended use"></textarea>
+          </div>
+          <button class="btn btn-primary btn-block btn-lg" type="submit">Submit application</button>
+          <p class="field-hint mt-24">Applications are subject to review. Indicative eligibility does not guarantee approval or disbursement.</p>
+          <p class="field-hint mt-24" id="loan-apply-msg"></p>
+        </form>
+        <p class="mt-24 small">Check your indicative eligibility first: <a href="/loans/calculator">Loan calculator</a> · <a href="/loans">Loan products</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">D</span>
+          <strong>Tulivu SACCO</strong>
+        </div>
+        <p class="small">A member-owned digital cooperative providing share ownership and member credit services in Kenya.<br>Email: <a href="mailto:tulivusacco@gmail.com">tulivusacco@gmail.com</a></p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="/about">About us</a>
+        <a href="/membership">Membership</a>
+        <a href="/share-ownership">Share Ownership</a>
+        <a href="/savings">Savings & deposits</a>
+        <a href="/loans">Loan products</a>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <a href="/login">Login</a>
+        <a href="/register">Become a member</a>
+        <a href="/dashboard">Member dashboard</a>
+        <a href="/support">Support</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms & conditions</a>
+        <a href="/complaints">Complaints & disputes</a>
+        <a href="/contact">Contact & support</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <span>© <span id="year">2026</span> Tulivu SACCO. All rights reserved.</span>
+        <span class="small">Member cooperative · Licensed and regulated subject to approvals</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

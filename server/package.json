@@ -1,0 +1,16 @@
+{
+  "name": "tulivu-sacco-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tulivu SACCO backend API (Node.js + Express + PostgreSQL)",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "pg": "^8.23.1"
+  }
+}

@@ -1,0 +1,19 @@
+# Dependencies and generated output
+node_modules/
+**/node_modules/
+.vercel/
+dist/
+.next/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Logs and OS files
+*.log
+.DS_Store
+
+.env
+node_modules/

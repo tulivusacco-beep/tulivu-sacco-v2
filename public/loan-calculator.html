@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tulivu SACCO indicative loan calculator.">
+  <title>Loan Calculator — Tulivu SACCO</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="container nav-wrap">
+    <a href="/" class="brand" aria-label="Tulivu SACCO home">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <span>
+        <span class="brand-name">Tulivu<span>SACCO</span></span>
+        <span class="brand-tag">Member Cooperative</span>
+      </span>
+    </a>
+    <nav class="nav" id="primary-nav" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/membership">Membership</a>
+      <a href="/share-ownership">Share Ownership</a>
+      <a href="/savings">Savings</a>
+      <a href="/loans">Loans</a>
+      <a href="/how-it-works">How It Works</a>
+      <a href="/faq">FAQ</a>
+      <a href="/contact">Contact</a>
+      <a href="/login" class="btn btn-ghost">Login</a>
+      <a href="/register" class="btn btn-primary">Become a Member</a>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+      <span aria-hidden="true" style="font-size:24px;line-height:1">☰</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Loan calculator</span>
+      <h1>Indicative loan calculator</h1>
+      <p>Estimate an indicative maximum loan based on shareholding, affordability and cooperative limits.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="split" style="align-items:start">
+        <div class="card card-pad">
+          <h2>Calculate</h2>
+          <div class="form-group">
+            <label for="loan-amount">Requested loan amount (KSh)</label>
+            <input type="number" id="loan-amount" min="1000" step="1000" value="50000">
+          </div>
+          <div class="form-group">
+            <label for="loan-tenure">Tenure (months)</label>
+            <select id="loan-tenure" name="tenure">
+              <option value="6">6 months</option>
+              <option value="12" selected>12 months</option>
+              <option value="18">18 months</option>
+              <option value="24">24 months</option>
+              <option value="36">36 months</option>
+              <option value="48">48 months</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-block" id="loan-calc-btn" type="button">Calculate indicative amount</button>
+          <p class="field-hint mt-24">Indicative estimate only. Final eligibility requires full assessment.</p>
+        </div>
+        <div class="card card-pad" style="background:var(--green-50);border-color:var(--green-100)">
+          <h3>Indicative result</h3>
+          <div class="amount-hero" id="loan-result">KSh 0</div>
+          <p class="amount-sub" id="loan-result-sub">Enter an amount to calculate.</p>
+          <p class="mt-24 small">The indicative maximum loan is the lowest of independently calculated share-based, security, affordability and institutional limits.</p>
+          <a href="/register" class="btn btn-primary btn-block mt-24">Apply for a loan</a>
+        </div>
+      </div>
+      <div class="callout mt-24">
+        <strong>Disclaimer:</strong> This calculator provides an indicative estimate for illustration. It is not an offer, guarantee of approval, or disbursal commitment.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">D</span>
+          <strong>Tulivu SACCO</strong>
+        </div>
+        <p class="small">A member-owned digital cooperative providing share ownership and member credit services in Kenya.<br>Email: <a href="mailto:tulivusacco@gmail.com">tulivusacco@gmail.com</a></p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="/about">About us</a>
+        <a href="/membership">Membership</a>
+        <a href="/share-ownership">Share Ownership</a>
+        <a href="/savings">Savings & deposits</a>
+        <a href="/loans">Loan products</a>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <a href="/login">Login</a>
+        <a href="/register">Become a member</a>
+        <a href="/dashboard">Member dashboard</a>
+        <a href="/support">Support</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms & conditions</a>
+        <a href="/complaints">Complaints & disputes</a>
+        <a href="/contact">Contact & support</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <span>© <span id="year">2026</span> Tulivu SACCO. All rights reserved.</span>
+        <span class="small">Member cooperative · Licensed and regulated subject to approvals</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+</body>
+</html>
